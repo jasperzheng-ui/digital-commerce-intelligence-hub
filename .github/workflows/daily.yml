@@ -4,7 +4,7 @@ name: Digital Commerce Intelligence Brief
   workflow_dispatch:
     inputs:
       report_mode:
-        description: "preview = run AI draft; manual_preview = email saved draft; deploy_only = deploy edited preview only; publish = promote preview to official archive"
+        description: "preview = run AI draft; manual_preview = email saved draft; publish = promote preview to official archive"
         required: true
         default: preview
         type: choice
@@ -12,7 +12,6 @@ name: Digital Commerce Intelligence Brief
           - preview
           - manual_preview
           - publish
-          - deploy_only
 
 concurrency:
   group: intelligence-pages-${{ github.repository }}
@@ -82,4 +81,5 @@ jobs:
       - name: Deploy dashboard to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
 
