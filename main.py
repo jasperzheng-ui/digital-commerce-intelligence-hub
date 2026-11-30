@@ -11,7 +11,7 @@ from config import (
 )
 
 
-REPORT_MODES = {"preview", "manual_preview", "deploy_only", "publish"}
+REPORT_MODES = {"preview", "manual_preview", "publish"}
 
 
 def collect_information_pool(search_cache=None, article_cache=None, research_output=None):
@@ -140,8 +140,8 @@ def validate_preview_data(data):
     return data
 
 
-def run_saved_preview_mode(send_email=False):
-    """Render checked-in JSON; never collect, invoke AI, or publish archives."""
+def run_saved_preview_mode():
+    """Render and email checked-in JSON; never collect, invoke AI, or publish archives."""
     from output.html import render_dashboard
 
     data = load_preview_data()
@@ -149,10 +149,9 @@ def run_saved_preview_mode(send_email=False):
         raise FileNotFoundError("缺少 output/preview/data.json，请先提交草稿 JSON。")
     validate_preview_data(data)
     render_dashboard(data, PREVIEW_OUTPUT_PATH, archive_href="../archive/")
-    if send_email:
-        from output.email import send_brief_email
-        send_brief_email(data, get_dashboard_url("preview"))
-    print(f"Saved preview rendered: {PREVIEW_OUTPUT_PATH}; email={send_email}")
+    from output.email import send_brief_email
+    send_brief_email(data, get_dashboard_url("preview"))
+    print(f"Saved preview rendered: {PREVIEW_OUTPUT_PATH}; email=True")
 
 
 def prepare_manual_publish(data):
@@ -218,12 +217,13 @@ def main():
     if mode == "preview":
         run_preview_mode()
         return
-    if mode in {"manual_preview", "deploy_only"}:
-        run_saved_preview_mode(send_email=mode == "manual_preview")
+    if mode == "manual_preview":
+        run_saved_preview_mode()
         return
     run_publish_mode()
 
 
 if __name__ == "__main__":
     main()
+
 
