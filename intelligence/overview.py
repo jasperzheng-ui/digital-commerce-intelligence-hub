@@ -10,7 +10,7 @@ from intelligence.editorial import STRUCTURE_GUIDANCE, WRITING_GUIDANCE, source_
 def load_overview_research(data):
     """Read an explicitly curated research snapshot; never crawl during rendering.
 
-    manual_preview/deploy_only use JSON directly. Automatic preview can reuse
+    manual_preview uses JSON directly. Automatic preview can reuse
     the research bundle checked into that JSON. An optional valid_until can
     limit a snapshot; published dates remain visible to the model in all cases.
     """
@@ -210,6 +210,7 @@ def add_weekly_overview(data):
     if research:
         result["overview_research"] = research
     return result
+
 
 
 
