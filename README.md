@@ -81,7 +81,6 @@ The report uses `thematic_digest_v1`, with concrete titles, factual summaries an
 | REPORT_MODE | Input | Collect sources / call model | Send email | Output |
 |---|---|---|---|---|
 | `preview` | Manual material and automatic sources | Yes | Yes | Replace draft JSON and preview HTML |
-| `deploy_only` | Saved draft JSON | No | No | Update preview HTML |
 | `manual_preview` | Saved draft JSON | No | Yes | Update preview HTML |
 | `publish` | Reviewed draft JSON | No | Yes | Update formal dashboard and archive |
 
@@ -89,7 +88,7 @@ Draft data: `output/preview/data.json`
 Preview page: `output/preview/index.html`  
 Formal dashboard: `output/index.html`
 
-In GitHub Actions, all four modes deploy the entire `output/` directory to GitHub Pages. The preview page is accessible by URL. Only `publish` updates the formal archive.
+In GitHub Actions, all three modes deploy the entire `output/` directory to GitHub Pages. The preview page is accessible by URL. Only `publish` updates the formal archive.
 
 Email is delivered through Resend and includes HTML content, a plain-text version and a dashboard link.
 
@@ -104,21 +103,12 @@ Email is delivered through Resend and includes HTML content, a plain-text versio
 
 Keys are read from environment variables or GitHub Secrets. The default sender is Resend's onboarding address.
 
-`deploy_only` renders saved data without model or email credentials.
-
 ## Run Locally
 
 Use Python 3.11 and install the dependencies:
 
 ```powershell
 pip install -r requirements.txt
-```
-
-Render the saved draft:
-
-```powershell
-$env:REPORT_MODE = "deploy_only"
-python main.py
 ```
 
 Generate and email an automatic draft:
@@ -163,4 +153,5 @@ output/data/YYYY-MM-DD.json
 ```
 
 `output/archive/index.html` lists formal editions in reverse date order. GitHub Actions commits history files back to the repository so archived editions remain available across deployments.
+
 
