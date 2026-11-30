@@ -78,11 +78,11 @@ Editors supply verified facts, publication dates and direct article links. Indep
 
 The report uses `thematic_digest_v1`, with concrete titles, factual summaries and article citations. Web pages and email share the same classifications and citation rendering.
 
-| REPORT_MODE | Input | Collect sources / call model | Send email | Output |
+| REPORT_MODE | Input | Collect sources | Output |
 |---|---|---|---|---|
-| `preview` | Manual material and automatic sources | Yes | Yes | Replace draft JSON and preview HTML |
-| `manual_preview` | Saved draft JSON | No | Yes | Update preview HTML |
-| `publish` | Reviewed draft JSON | No | Yes | Update formal dashboard and archive |
+| `preview` | Manual material and automatic sources | Yes | Replace draft JSON and preview HTML |
+| `manual_preview` | Saved draft JSON | No | Update preview HTML |
+| `publish` | Reviewed draft JSON | No | Update formal dashboard and archive |
 
 Draft data: `output/preview/data.json`  
 Preview page: `output/preview/index.html`  
